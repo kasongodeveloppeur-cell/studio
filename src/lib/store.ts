@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -25,42 +24,44 @@ export interface PortfolioData {
   tagline: string;
   bio: string;
   email: string;
+  phoneNumbers: string[];
   skills: string[];
   projects: Project[];
   experiences: Experience[];
 }
 
 const DEFAULT_DATA: PortfolioData = {
-  name: "Alex Rivera",
-  tagline: "Full-Stack Architect & Design Enthusiast",
-  bio: "I build high-performance web applications with a focus on user experience and scalable architecture. Passionate about AI and the future of technology.",
-  email: "alex.rivera@eliteprofil.com",
-  skills: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
+  name: "Kasongo",
+  tagline: "Expert en Solutions Technologiques",
+  bio: "Je me spécialise dans le développement de solutions innovantes et l'accompagnement technique pour des projets d'envergure. Passionné par l'impact de la technologie sur le développement.",
+  email: "paparehemakasongo@gmail.com",
+  phoneNumbers: ["+243992623141", "+243843557627"],
+  skills: ["Gestion de Projet", "Consultance Tech", "Développement Web", "Architecture Système"],
   projects: [
     {
       id: "1",
-      title: "FinTech Dashboard",
-      description: "A comprehensive financial analytics dashboard for small to medium-sized businesses, featuring real-time data visualization.",
-      category: "Web Application",
+      title: "Système de Gestion Intégré",
+      description: "Conception et déploiement d'une plateforme de gestion centralisée pour optimiser les flux opérationnels.",
+      category: "Logiciel",
       imageUrl: "https://picsum.photos/seed/102/800/600",
-      skills: ["React", "D3.js", "Tailwind"]
+      skills: ["Analyse", "Base de données", "UI/UX"]
     },
     {
       id: "2",
-      title: "E-commerce Engine",
-      description: "Custom headless e-commerce solution built with high performance and SEO in mind.",
-      category: "E-commerce",
+      title: "Infrastructure Réseau",
+      description: "Audit et optimisation des infrastructures de communication pour une meilleure connectivité.",
+      category: "Réseau",
       imageUrl: "https://picsum.photos/seed/101/800/600",
-      skills: ["Next.js", "Stripe", "Prisma"]
+      skills: ["Sécurité", "Réseaux", "Maintenance"]
     }
   ],
   experiences: [
     {
       id: "e1",
-      role: "Senior Software Engineer",
-      company: "TechScale Solutions",
-      duration: "2021 - Present",
-      description: "Leading the frontend team in developing modular, accessible components."
+      role: "Consultant Senior",
+      company: "Indépendant / Expert",
+      duration: "2018 - Présent",
+      description: "Accompagnement stratégique pour la transformation numérique des organisations."
     }
   ]
 };

@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Code, Briefcase, User as UserIcon, Github, Linkedin, ExternalLink, Mail } from 'lucide-react';
+import { Code, Briefcase, User as UserIcon, Github, Linkedin, ExternalLink, Mail, Phone } from 'lucide-react';
 import Image from 'next/image';
 
 export default function HomePage() {
@@ -65,7 +65,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="flex items-center gap-3 mb-6">
             <UserIcon className="text-primary w-6 h-6" />
-            <h2 className="text-3xl font-headline font-bold">About Me</h2>
+            <h2 className="text-3xl font-headline font-bold">À Propos</h2>
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
             {data.bio}
@@ -77,7 +77,7 @@ export default function HomePage() {
       <section id="projects" className="py-20 container mx-auto px-4">
         <div className="flex items-center gap-3 mb-12">
           <Code className="text-primary w-6 h-6" />
-          <h2 className="text-3xl font-headline font-bold">Featured Projects</h2>
+          <h2 className="text-3xl font-headline font-bold">Projets Phares</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {data.projects.map((project) => (
@@ -111,7 +111,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="flex items-center gap-3 mb-12">
             <Briefcase className="text-primary w-6 h-6" />
-            <h2 className="text-3xl font-headline font-bold">Professional Experience</h2>
+            <h2 className="text-3xl font-headline font-bold">Expérience Professionnelle</h2>
           </div>
           <div className="space-y-12">
             {data.experiences.map((exp) => (
@@ -133,20 +133,37 @@ export default function HomePage() {
       <section id="contact" className="py-24 container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <div>
-            <h2 className="text-4xl font-headline font-bold mb-6">Let's build something <span className="text-primary">extraordinary</span>.</h2>
+            <h2 className="text-4xl font-headline font-bold mb-6">Bâtissons ensemble <span className="text-primary">l'extraordinaire</span>.</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+              Je suis toujours ouvert à discuter de nouveaux projets, d'idées créatives ou d'opportunités professionnelles.
             </p>
-            <div className="space-y-4">
+            <div className="space-y-6">
               <div className="flex items-center gap-4 group cursor-pointer">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
                   <Mail className="w-5 h-5 text-primary group-hover:text-white" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase text-muted-foreground">Email me</div>
+                  <div className="text-xs font-bold uppercase text-muted-foreground">Email</div>
                   <div className="text-lg font-medium">{data.email}</div>
                 </div>
               </div>
+              
+              {data.phoneNumbers && data.phoneNumbers.length > 0 && (
+                <div className="flex items-center gap-4 group">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
+                    <Phone className="w-5 h-5 text-primary group-hover:text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold uppercase text-muted-foreground">Téléphone</div>
+                    <div className="text-lg font-medium flex flex-col">
+                      {data.phoneNumbers.map(num => (
+                        <span key={num}>{num}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="flex gap-4 mt-8">
                 <Button variant="outline" size="icon" className="rounded-xl hover:text-primary hover:border-primary">
                   <Github className="w-5 h-5" />
@@ -168,7 +185,7 @@ export default function HomePage() {
       <footer className="py-12 border-t bg-white">
         <div className="container mx-auto px-4 text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} ÉliteProfil. All rights reserved. Designed with ambition.
+            © {new Date().getFullYear()} {data.name}. Tous droits réservés.
           </p>
         </div>
       </footer>
