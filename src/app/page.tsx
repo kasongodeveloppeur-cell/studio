@@ -1,4 +1,3 @@
-
 'use client';
 
 import { usePortfolio } from '@/lib/store';
@@ -7,7 +6,8 @@ import { InquiryForm } from '@/components/portfolio/InquiryForm';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Code, Briefcase, User as UserIcon, Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Code, Briefcase, User as UserIcon, Github, Linkedin, ExternalLink, Mail } from 'lucide-react';
 import Image from 'next/image';
 
 export default function HomePage() {
