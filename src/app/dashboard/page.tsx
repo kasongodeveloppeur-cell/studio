@@ -7,10 +7,11 @@ import { Navbar } from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Sparkles, Trash2, Save, User as UserIcon, Code, Briefcase, Wand2, Loader2 } from 'lucide-react';
+import Image from 'next/image';
 import { 
   optimizeProjectDescription, 
   generateProfessionalSummary, 
@@ -26,8 +27,8 @@ export default function DashboardPage() {
   const handleSave = () => {
     updateData(data);
     toast({
-      title: "Settings Saved",
-      description: "Your portfolio has been updated successfully.",
+      title: "Paramètres enregistrés",
+      description: "Votre portfolio a été mis à jour avec succès.",
     });
   };
 
@@ -43,14 +44,14 @@ export default function DashboardPage() {
       );
       updateData({ ...data, projects: newProjects });
       toast({
-        title: "AI Optimization Complete",
-        description: "Your project description has been refined.",
+        title: "Optimisation IA terminée",
+        description: "La description de votre projet a été affinée.",
       });
     } catch (err) {
       toast({
-        title: "AI Optimization Failed",
+        title: "Échec de l'optimisation",
         variant: "destructive",
-        description: "Something went wrong with the AI assistant.",
+        description: "Une erreur est survenue avec l'assistant IA.",
       });
     } finally {
       setIsAiLoading(false);
@@ -62,19 +63,19 @@ export default function DashboardPage() {
     try {
       const result = await generateProfessionalSummary({
         skills: data.skills,
-        experience: data.experiences.map(e => `${e.role} at ${e.company}`),
+        experience: data.experiences.map(e => `${e.role} chez ${e.company}`),
         projectDescriptions: data.projects.map(p => p.description)
       });
       updateData({ ...data, bio: result.summary });
       toast({
-        title: "Professional Summary Generated",
-        description: "Your bio has been updated with an AI-crafted summary.",
+        title: "Résumé généré",
+        description: "Votre bio a été mise à jour avec un résumé créé par l'IA.",
       });
     } catch (err) {
       toast({
-        title: "AI Generation Failed",
+        title: "Échec de la génération",
         variant: "destructive",
-        description: "Could not generate a summary at this time.",
+        description: "Impossible de générer le résumé pour le moment.",
       });
     } finally {
       setIsAiLoading(false);
@@ -84,9 +85,9 @@ export default function DashboardPage() {
   const addProject = () => {
     const newProject: Project = {
       id: Math.random().toString(36).substr(2, 9),
-      title: "New Project",
-      description: "Brief description of your amazing work.",
-      category: "Category",
+      title: "Nouveau Projet",
+      description: "Description courte de votre travail.",
+      category: "Catégorie",
       imageUrl: "https://picsum.photos/seed/new/800/600",
       skills: []
     };
@@ -104,12 +105,12 @@ export default function DashboardPage() {
       <main className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-headline font-bold text-primary">Portfolio Dashboard</h1>
-            <p className="text-muted-foreground">Manage your content and optimize your reach.</p>
+            <h1 className="text-4xl font-headline font-bold text-primary">Tableau de Bord</h1>
+            <p className="text-muted-foreground">Gérez votre contenu et optimisez votre visibilité.</p>
           </div>
           <Button onClick={handleSave} className="bg-primary hover:bg-primary/90">
             <Save className="w-4 h-4 mr-2" />
-            Save Changes
+            Enregistrer les modifications
           </Button>
         </div>
 
@@ -117,15 +118,15 @@ export default function DashboardPage() {
           <TabsList className="grid w-full max-w-md grid-cols-3 mb-8">
             <TabsTrigger value="profile">
               <UserIcon className="w-4 h-4 mr-2" />
-              Profile
+              Profil
             </TabsTrigger>
             <TabsTrigger value="projects">
               <Code className="w-4 h-4 mr-2" />
-              Projects
+              Projets
             </TabsTrigger>
             <TabsTrigger value="experience">
               <Briefcase className="w-4 h-4 mr-2" />
-              Career
+              Carrière
             </TabsTrigger>
           </TabsList>
 
@@ -134,27 +135,27 @@ export default function DashboardPage() {
               <CardHeader>
                 <CardTitle className="font-headline text-xl flex items-center gap-2">
                   <UserIcon className="w-5 h-5 text-primary" />
-                  Basic Information
+                  Informations de base
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Full Name</label>
+                    <label className="text-sm font-medium">Nom complet</label>
                     <Input value={data.name} onChange={(e) => updateData({...data, name: e.target.value})} />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Professional Email</label>
+                    <label className="text-sm font-medium">Email professionnel</label>
                     <Input value={data.email} onChange={(e) => updateData({...data, email: e.target.value})} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Tagline</label>
+                  <label className="text-sm font-medium">Slogan</label>
                   <Input value={data.tagline} onChange={(e) => updateData({...data, tagline: e.target.value})} />
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-primary">Bio / About Me</label>
+                    <label className="text-sm font-medium text-primary">Bio / À propos</label>
                     <Button 
                       variant="ghost" 
                       size="sm" 
@@ -163,7 +164,7 @@ export default function DashboardPage() {
                       disabled={isAiLoading}
                     >
                       {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Wand2 className="w-4 h-4 mr-2" />}
-                      Generate AI Summary
+                      Générer avec l'IA
                     </Button>
                   </div>
                   <Textarea 
@@ -178,10 +179,10 @@ export default function DashboardPage() {
 
           <TabsContent value="projects" className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-headline font-bold">Manage Projects</h2>
+              <h2 className="text-2xl font-headline font-bold">Gérer les Projets</h2>
               <Button onClick={addProject} variant="outline" className="border-primary text-primary hover:bg-primary/10">
                 <Plus className="w-4 h-4 mr-2" />
-                Add Project
+                Ajouter un Projet
               </Button>
             </div>
             
@@ -204,7 +205,7 @@ export default function DashboardPage() {
                           <Input 
                             className="font-bold text-lg" 
                             value={project.title} 
-                            placeholder="Project Title"
+                            placeholder="Titre du Projet"
                             onChange={(e) => {
                               const newProjects = data.projects.map(p => p.id === project.id ? {...p, title: e.target.value} : p);
                               updateData({...data, projects: newProjects});
@@ -213,7 +214,7 @@ export default function DashboardPage() {
                           <Input 
                             className="w-1/3" 
                             value={project.category} 
-                            placeholder="Category"
+                            placeholder="Catégorie"
                             onChange={(e) => {
                               const newProjects = data.projects.map(p => p.id === project.id ? {...p, category: e.target.value} : p);
                               updateData({...data, projects: newProjects});
@@ -231,12 +232,12 @@ export default function DashboardPage() {
                                 disabled={isAiLoading}
                               >
                                 <Sparkles className="w-3 h-3 mr-1" />
-                                AI Optimize
+                                Optimiser par l'IA
                               </Button>
                            </div>
                            <Textarea 
                             value={project.description} 
-                            placeholder="What was this project about?"
+                            placeholder="De quoi parle ce projet ?"
                             onChange={(e) => {
                               const newProjects = data.projects.map(p => p.id === project.id ? {...p, description: e.target.value} : p);
                               updateData({...data, projects: newProjects});
@@ -263,22 +264,22 @@ export default function DashboardPage() {
           <TabsContent value="experience" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline text-xl">Work History</CardTitle>
+                <CardTitle className="font-headline text-xl">Historique professionnel</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 {data.experiences.map((exp) => (
                   <div key={exp.id} className="p-4 border rounded-lg bg-background space-y-3 relative group">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <Input placeholder="Role" value={exp.role} onChange={(e) => {
+                      <Input placeholder="Rôle" value={exp.role} onChange={(e) => {
                         const newExp = data.experiences.map(item => item.id === exp.id ? {...item, role: e.target.value} : item);
                         updateData({...data, experiences: newExp});
                       }} />
-                      <Input placeholder="Duration" value={exp.duration} onChange={(e) => {
+                      <Input placeholder="Durée" value={exp.duration} onChange={(e) => {
                         const newExp = data.experiences.map(item => item.id === exp.id ? {...item, duration: e.target.value} : item);
                         updateData({...data, experiences: newExp});
                       }} />
                     </div>
-                    <Input placeholder="Company" value={exp.company} className="text-primary font-medium" onChange={(e) => {
+                    <Input placeholder="Entreprise" value={exp.company} className="text-primary font-medium" onChange={(e) => {
                         const newExp = data.experiences.map(item => item.id === exp.id ? {...item, company: e.target.value} : item);
                         updateData({...data, experiences: newExp});
                     }} />
@@ -301,14 +302,14 @@ export default function DashboardPage() {
                 <Button variant="outline" className="w-full border-dashed" onClick={() => {
                   updateData({...data, experiences: [...data.experiences, {
                     id: Math.random().toString(),
-                    role: "New Role",
-                    company: "Company Name",
-                    duration: "202x - Present",
+                    role: "Nouveau poste",
+                    company: "Nom de l'entreprise",
+                    duration: "202x - Présent",
                     description: ""
                   }]});
                 }}>
                   <Plus className="w-4 h-4 mr-2" />
-                  Add Experience
+                  Ajouter une expérience
                 </Button>
               </CardContent>
             </Card>
