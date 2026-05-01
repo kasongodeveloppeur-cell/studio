@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "description": "Modern E-commerce Platform",
+      "imageUrl": "https://picsum.photos/seed/101/800/600",
+      "imageHint": "ecommerce website"
+    },
+    {
+      "id": "project-2",
+      "description": "Financial Analytics Dashboard",
+      "imageUrl": "https://picsum.photos/seed/102/800/600",
+      "imageHint": "data dashboard"
+    },
+    {
+      "id": "project-3",
+      "description": "Health & Wellness Mobile App",
+      "imageUrl": "https://picsum.photos/seed/103/800/600",
+      "imageHint": "mobile application"
+    },
+    {
+      "id": "profile-pic",
+      "description": "Professional Portrait",
+      "imageUrl": "https://picsum.photos/seed/105/400/400",
+      "imageHint": "professional portrait"
+    }
+  ]
 }
