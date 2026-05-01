@@ -1,0 +1,81 @@
+
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Un projet réalisé par l'ingénieur",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "serviceId": { "type": "string", "description": "Lien optionnel vers un service" }
+      },
+      "required": ["title", "description"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Un service proposé à la vente",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "deliveryTime": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["title", "description", "price"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Une commande de service par un client",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "budget": { "type": "number" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "clientEmail", "serviceId"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Une certification obtenue",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "platform": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "#/backend/entities/Project",
+      "description": "Collection des projets du portfolio"
+    },
+    "/services/{serviceId}": {
+      "schema": "#/backend/entities/Service",
+      "description": "Collection des services freelance"
+    },
+    "/orders/{orderId}": {
+      "schema": "#/backend/entities/Order",
+      "description": "Demandes et commandes clients"
+    },
+    "/certificates/{certId}": {
+      "schema": "#/backend/entities/Certificate",
+      "description": "Certifications de l'ingénieur"
+    }
+  }
+}
