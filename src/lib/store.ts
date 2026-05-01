@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export interface Project {
   id: string;
@@ -44,10 +44,11 @@ export const USER_PROFILE = {
   name: "KASONGO MBAYO REHEMA",
   gender: "Masculin",
   role: "Ingénieur en Programmation Mobile, Web & Réseau",
-  tagline: "Expert Solutions Numériques & Architecture Système",
+  tagline: "Expert Solutions Numériques, Architecture Système & Réseaux",
   email: "paparehemakasongo@gmail.com",
   phoneNumbers: ["+243992623141", "+243843557627"],
-  whatsapp: "243992623141"
+  whatsapp: "243992623141",
+  bio: "Ingénieur passionné avec une expertise approfondie dans le développement d'applications mobiles natives, de plateformes web complexes et la gestion d'infrastructures réseaux résilientes. Certifié et prêt à transformer vos défis techniques en succès business."
 };
 
 export function usePortfolio() {
@@ -55,15 +56,22 @@ export function usePortfolio() {
     name: USER_PROFILE.name,
     email: USER_PROFILE.email,
     tagline: USER_PROFILE.tagline,
-    bio: "Ingénieur passionné par le développement de solutions innovantes.",
-    skills: ["React", "Next.js", "Firebase", "Node.js", "Flutter"],
+    bio: USER_PROFILE.bio,
+    skills: ["React", "Next.js", "Firebase", "Flutter", "Android Native", "Network Admin", "Node.js"],
     projects: [],
-    experiences: []
+    experiences: [
+      {
+        id: '1',
+        role: "Ingénieur Senior",
+        company: "Freelance",
+        duration: "2020 - Présent",
+        description: "Développement de solutions sur mesure pour clients internationaux."
+      }
+    ]
   });
 
   const updateData = (newData: PortfolioData) => {
     setData(newData);
-    // Optionnel: Sauvegarde locale ou Firestore ici
   };
 
   return { data, updateData };
