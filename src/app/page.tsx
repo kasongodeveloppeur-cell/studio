@@ -19,12 +19,12 @@ import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import Link from 'next/link';
 
 export default function HomePage() {
   const db = useFirestore();
   const { data: services } = useCollection(db ? collection(db, 'services') : null);
   const { data: projects } = useCollection(db ? collection(db, 'projects') : null);
-  const { data: certificates } = useCollection(db ? collection(db, 'certificates') : null);
   
   const { toast } = useToast();
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -91,11 +91,11 @@ export default function HomePage() {
               {USER_PROFILE.tagline}. Spécialiste des architectures résilientes et des expériences numériques haute performance.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button size="lg" className="rounded-full px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-transform">
-                Démarrer un projet
+              <Button size="lg" className="rounded-full px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-transform" asChild>
+                <a href="#contact">Démarrer un projet</a>
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full px-8">
-                Mes réalisations
+              <Button size="lg" variant="outline" className="rounded-full px-8" asChild>
+                <a href="#projects">Mes réalisations</a>
               </Button>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function HomePage() {
                   priority
                 />
              </div>
-             <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border flex items-center gap-4 animate-bounce-slow">
+             <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border flex items-center gap-4">
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
                   <Award className="w-6 h-6" />
                 </div>
