@@ -12,8 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Lock } from 'lucide-react';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('paparehemakasongo@gmail.com');
+  const [password, setPassword] = useState('Rehema2005@');
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
   const router = useRouter();
