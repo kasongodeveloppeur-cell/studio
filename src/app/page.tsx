@@ -1,19 +1,17 @@
 
 'use client';
 
-import { useFirestore, useCollection } from '@/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore, useCollection, useDoc } from '@/firebase';
+import { collection, addDoc, serverTimestamp, doc } from 'firebase/firestore';
 import { Navbar } from '@/components/Navbar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
   Terminal, ShoppingCart, MessageSquare, Award,
-  Clock, ChevronRight, Mail, Phone, CheckCircle2,
-  Globe, Server, Cpu
+  Clock, ChevronRight, Mail, Phone, Globe, Server, Cpu
 } from 'lucide-react';
 import Image from 'next/image';
-import { USER_PROFILE, Service } from '@/lib/store';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -21,13 +19,26 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 
+// Fallback constant
+const FALLBACK_PROFILE = {
+  name: "KASONGO MBAYO REHEMA",
+  role: "Ingénieur Mobile, Web & Réseau",
+  tagline: "Solutions Numériques & Architecture Système",
+  bio: "Ingénieur passionné spécialisé dans le développement d'applications et la gestion d'infrastructures réseaux.",
+  email: "paparehemakasongo@gmail.com",
+  whatsapp: "243992623141",
+  phoneNumbers: ["+243992623141", "+243843557627"]
+};
+
 export default function HomePage() {
   const db = useFirestore();
+  const { data: profileDoc } = useDoc(db ? doc(db, 'settings', 'profile') : null);
   const { data: services } = useCollection(db ? collection(db, 'services') : null);
   const { data: projects } = useCollection(db ? collection(db, 'projects') : null);
   
+  const profile = profileDoc || FALLBACK_PROFILE;
   const { toast } = useToast();
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const [selectedService, setSelectedService] = useState<any>(null);
   const [orderForm, setOrderForm] = useState({ name: '', email: '', message: '', budget: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -81,14 +92,14 @@ export default function HomePage() {
             </div>
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-7xl font-headline font-bold text-slate-900 leading-[1.1]">
-                {USER_PROFILE.name}
+                {profile.name}
               </h1>
               <p className="text-xl lg:text-2xl text-primary font-medium font-headline italic">
-                {USER_PROFILE.role}
+                {profile.role}
               </p>
             </div>
             <p className="text-xl text-slate-600 max-w-2xl font-light leading-relaxed">
-              {USER_PROFILE.tagline}. Spécialiste des architectures résilientes et des expériences numériques haute performance.
+              {profile.tagline}. {profile.bio}
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button size="lg" className="rounded-full px-8 shadow-xl shadow-primary/20 hover:scale-105 transition-transform" asChild>
@@ -103,7 +114,7 @@ export default function HomePage() {
              <div className="aspect-square relative rounded-3xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
                 <Image 
                   src="https://picsum.photos/seed/kasongo/800/800" 
-                  alt={USER_PROFILE.name} 
+                  alt={profile.name} 
                   fill 
                   className="object-cover"
                   priority
@@ -118,27 +129,6 @@ export default function HomePage() {
                   <div className="text-xs text-slate-500">Expertise technique validée</div>
                 </div>
              </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats/Tech Section */}
-      <section className="py-12 bg-slate-900 text-white overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { label: "Architecture Web", icon: Globe },
-              { label: "Apps Mobiles Native", icon: Cpu },
-              { label: "Infrastructure Réseau", icon: Server },
-              { label: "Cloud & Firebase", icon: Terminal }
-            ].map((tech, i) => (
-              <div key={i} className="flex flex-col items-center gap-3 text-center group">
-                <div className="p-3 rounded-xl bg-white/5 group-hover:bg-primary/20 transition-colors">
-                  <tech.icon className="w-6 h-6 text-primary" />
-                </div>
-                <span className="text-sm font-medium text-slate-400">{tech.label}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -181,12 +171,6 @@ export default function HomePage() {
               </CardFooter>
             </Card>
           ))}
-          {(!services || services.length === 0) && (
-             <div className="col-span-full py-20 text-center border-2 border-dashed rounded-3xl bg-slate-50/50">
-                <Terminal className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500 font-medium">Les services arrivent bientôt. Restez connectés.</p>
-             </div>
-          )}
         </div>
       </section>
 
@@ -237,31 +221,31 @@ export default function HomePage() {
               <div className="space-y-4">
                 <h2 className="text-4xl lg:text-5xl font-headline font-bold text-slate-900">Contactez l'Ingénieur</h2>
                 <p className="text-xl text-slate-500 font-light leading-relaxed">
-                  Une idée ? Un projet ? Ou simplement besoin d'un audit technique de votre infrastructure ? Discutons-en.
+                  Discutons de votre prochaine infrastructure numérique.
                 </p>
               </div>
               
               <div className="space-y-6">
                 <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase text-slate-400 tracking-widest">Email professionnel</div>
-                    <a href={`mailto:${USER_PROFILE.email}`} className="text-xl font-bold text-slate-900 hover:text-primary transition-colors">
-                      {USER_PROFILE.email}
+                    <div className="text-xs font-bold uppercase text-slate-400 tracking-widest">Email</div>
+                    <a href={`mailto:${profile.email}`} className="text-xl font-bold text-slate-900 hover:text-primary transition-colors">
+                      {profile.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600 group-hover:bg-slate-900 group-hover:text-white transition-all">
+                  <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
                     <div className="text-xs font-bold uppercase text-slate-400 tracking-widest">Téléphones</div>
                     <div className="space-y-1">
-                      {USER_PROFILE.phoneNumbers.map(num => (
+                      {profile.phoneNumbers?.map((num: string) => (
                         <div key={num} className="text-xl font-bold text-slate-900">{num}</div>
                       ))}
                     </div>
@@ -270,75 +254,58 @@ export default function HomePage() {
               </div>
 
               <div className="pt-6">
-                <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white rounded-2xl py-8 px-10 shadow-xl shadow-green-100 group">
-                  <a href={`https://wa.me/${USER_PROFILE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
-                    <MessageSquare className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white rounded-2xl py-8 px-10">
+                  <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                    <MessageSquare className="w-6 h-6" />
                     <span className="text-lg">Discuter sur WhatsApp</span>
                   </a>
                 </Button>
               </div>
             </div>
-
-            <div className="bg-slate-50/50 p-10 rounded-[2.5rem] border-2 border-slate-100 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 text-primary opacity-5">
-                <Terminal className="w-64 h-64" />
-              </div>
-              <h3 className="text-2xl font-bold mb-8 relative">Envoyer un message direct</h3>
-              <form className="space-y-5 relative">
+            
+            <div className="bg-slate-50/50 p-10 rounded-[2.5rem] border-2 border-slate-100 shadow-sm">
+              <h3 className="text-2xl font-bold mb-8">Envoyer un message direct</h3>
+              <form className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <Input placeholder="Votre nom" className="rounded-xl py-6 bg-white" />
-                  <Input placeholder="Votre email" className="rounded-xl py-6 bg-white" />
+                  <Input placeholder="Votre nom" className="rounded-xl py-6" />
+                  <Input placeholder="Votre email" className="rounded-xl py-6" />
                 </div>
-                <Input placeholder="Sujet du projet" className="rounded-xl py-6 bg-white" />
-                <Textarea placeholder="Dites-moi tout sur votre projet..." className="min-h-[150px] rounded-xl bg-white p-5" />
-                <Button className="w-full py-8 text-lg font-bold rounded-2xl shadow-xl hover:scale-[1.02] transition-transform">
-                  Envoyer le message
-                </Button>
+                <Textarea placeholder="Dites-moi tout sur votre projet..." className="min-h-[150px] rounded-xl" />
+                <Button className="w-full py-8 text-lg font-bold rounded-2xl">Envoyer</Button>
               </form>
-            </div>
-          </div>
-          
-          <div className="mt-24 pt-10 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-sm">
-            <p>© {new Date().getFullYear()} {USER_PROFILE.name}. Tous droits réservés.</p>
-            <div className="flex gap-8">
-              <Link href="/login" className="hover:text-primary transition-colors">Portail Admin</Link>
-              <span>Ingénierie de précision</span>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Order Modal */}
+      {/* Order Dialog */}
       <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
         <DialogContent className="sm:max-w-[500px] rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-headline font-bold">Commander : {selectedService?.title}</DialogTitle>
-            <DialogDescription className="pt-2">
-              Lancez votre projet dès aujourd'hui. Remplissez ce formulaire et je vous contacterai pour finaliser les détails.
-            </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleOrder} className="space-y-5 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-sm font-bold text-slate-700">Votre Nom</label>
-                <Input required placeholder="Ex: Jean Dupont" value={orderForm.name} onChange={e => setOrderForm({...orderForm, name: e.target.value})} className="rounded-xl" />
+                <Input required value={orderForm.name} onChange={e => setOrderForm({...orderForm, name: e.target.value})} className="rounded-xl" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold text-slate-700">Budget ($)</label>
-                <Input type="number" required placeholder="Ex: 500" value={orderForm.budget} onChange={e => setOrderForm({...orderForm, budget: e.target.value})} className="rounded-xl" />
+                <Input type="number" required value={orderForm.budget} onChange={e => setOrderForm({...orderForm, budget: e.target.value})} className="rounded-xl" />
               </div>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">Email de contact</label>
-              <Input type="email" required placeholder="votre@email.com" value={orderForm.email} onChange={e => setOrderForm({...orderForm, email: e.target.value})} className="rounded-xl" />
+              <Input type="email" required value={orderForm.email} onChange={e => setOrderForm({...orderForm, email: e.target.value})} className="rounded-xl" />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-700">Détails du projet</label>
-              <Textarea required className="min-h-[120px] rounded-xl" placeholder="Décrivez vos besoins spécifiques..." value={orderForm.message} onChange={e => setOrderForm({...orderForm, message: e.target.value})} />
+              <label className="text-sm font-bold text-slate-700">Détails</label>
+              <Textarea required className="min-h-[120px] rounded-xl" value={orderForm.message} onChange={e => setOrderForm({...orderForm, message: e.target.value})} />
             </div>
-            <DialogFooter className="pt-4">
-              <Button type="submit" className="w-full py-7 text-lg font-bold rounded-2xl" disabled={isSubmitting}>
-                {isSubmitting ? "Traitement..." : "Confirmer ma demande"}
+            <DialogFooter>
+              <Button type="submit" className="w-full py-7 font-bold rounded-2xl" disabled={isSubmitting}>
+                {isSubmitting ? "Traitement..." : "Confirmer"}
               </Button>
             </DialogFooter>
           </form>

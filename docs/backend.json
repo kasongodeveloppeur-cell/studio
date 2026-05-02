@@ -1,6 +1,21 @@
 
 {
   "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Informations générales du portfolio",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "tagline": { "type": "string" },
+        "bio": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "phoneNumbers": { "type": "array", "items": { "type": "string" } },
+        "skills": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "Project": {
       "title": "Project",
       "description": "Un projet réalisé par l'ingénieur",
@@ -10,8 +25,7 @@
         "description": { "type": "string" },
         "imageUrl": { "type": "string" },
         "category": { "type": "string" },
-        "skills": { "type": "array", "items": { "type": "string" } },
-        "serviceId": { "type": "string", "description": "Lien optionnel vers un service" }
+        "skills": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["title", "description"]
     },
@@ -24,8 +38,7 @@
         "description": { "type": "string" },
         "price": { "type": "number" },
         "category": { "type": "string" },
-        "deliveryTime": { "type": "string" },
-        "imageUrl": { "type": "string" }
+        "deliveryTime": { "type": "string" }
       },
       "required": ["title", "description", "price"]
     },
@@ -36,24 +49,10 @@
       "properties": {
         "clientName": { "type": "string" },
         "clientEmail": { "type": "string" },
-        "serviceId": { "type": "string" },
         "serviceTitle": { "type": "string" },
         "budget": { "type": "number" },
         "message": { "type": "string" },
-        "status": { "type": "string", "enum": ["pending", "in-progress", "completed", "cancelled"] },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["clientName", "clientEmail", "serviceId"]
-    },
-    "Certificate": {
-      "title": "Certificate",
-      "description": "Une certification obtenue",
-      "type": "object",
-      "properties": {
-        "title": { "type": "string" },
-        "platform": { "type": "string" },
-        "issueDate": { "type": "string" },
-        "imageUrl": { "type": "string" }
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed", "cancelled"] }
       }
     }
   },
@@ -61,21 +60,21 @@
     "providers": ["password"]
   },
   "firestore": {
+    "/settings/profile": {
+      "schema": "#/backend/entities/Profile",
+      "description": "Document unique du profil"
+    },
     "/projects/{projectId}": {
       "schema": "#/backend/entities/Project",
-      "description": "Collection des projets du portfolio"
+      "description": "Collection des projets"
     },
     "/services/{serviceId}": {
       "schema": "#/backend/entities/Service",
-      "description": "Collection des services freelance"
+      "description": "Collection des services"
     },
     "/orders/{orderId}": {
       "schema": "#/backend/entities/Order",
-      "description": "Demandes et commandes clients"
-    },
-    "/certificates/{certId}": {
-      "schema": "#/backend/entities/Certificate",
-      "description": "Certifications de l'ingénieur"
+      "description": "Collection des commandes"
     }
   }
 }
