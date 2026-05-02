@@ -3,23 +3,24 @@
 
 import { useFirestore, useCollection, useDoc } from '@/firebase';
 import { collection, addDoc, serverTimestamp, doc } from 'firebase/firestore';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 import { Navbar } from '@/components/Navbar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
   Terminal, ShoppingCart, MessageSquare, Award,
-  Clock, ChevronRight, Mail, Phone, Globe, Server, Cpu
+  Clock, ChevronRight, Mail, Phone, Loader2
 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import Link from 'next/link';
 
-// Fallback constant
+// Fallback constant si la DB est vide
 const FALLBACK_PROFILE = {
   name: "KASONGO MBAYO REHEMA",
   role: "Ingénieur Mobile, Web & Réseau",
@@ -30,10 +31,14 @@ const FALLBACK_PROFILE = {
   phoneNumbers: ["+243992623141", "+243843557627"]
 };
 
+/**
+ * Page d'accueil publique du portfolio professionnel.
+ * Connectée à Firestore pour les services, projets et profil.
+ */
 export default function HomePage() {
   const db = useFirestore();
   const { data: profileDoc } = useDoc(db ? doc(db, 'settings', 'profile') : null);
-  const { data: services } = useCollection(db ? collection(db, 'services') : null);
+  const { data: services, loading: servicesLoading } = useCollection(db ? collection(db, 'services') : null);
   const { data: projects } = useCollection(db ? collection(db, 'projects') : null);
   
   const profile = profileDoc || FALLBACK_PROFILE;
@@ -42,37 +47,39 @@ export default function HomePage() {
   const [orderForm, setOrderForm] = useState({ name: '', email: '', message: '', budget: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleOrder = async (e: React.FormEvent) => {
+  const handleOrder = (e: React.FormEvent) => {
     e.preventDefault();
     if (!db || !selectedService) return;
 
     setIsSubmitting(true);
-    try {
-      await addDoc(collection(db, 'orders'), {
-        clientName: orderForm.name,
-        clientEmail: orderForm.email,
-        message: orderForm.message,
-        budget: Number(orderForm.budget),
-        serviceId: selectedService.id,
-        serviceTitle: selectedService.title,
-        status: 'pending',
-        createdAt: serverTimestamp(),
-      });
-      toast({
-        title: "Demande envoyée !",
-        description: "Je vous recontacterai très rapidement pour discuter de votre projet.",
-      });
-      setSelectedService(null);
-      setOrderForm({ name: '', email: '', message: '', budget: '' });
-    } catch (err) {
-      toast({
-        variant: "destructive",
-        title: "Erreur",
-        description: "Une erreur est survenue lors de l'envoi de votre demande.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    const orderData = {
+      clientName: orderForm.name,
+      clientEmail: orderForm.email,
+      message: orderForm.message,
+      budget: Number(orderForm.budget),
+      serviceId: selectedService.id,
+      serviceTitle: selectedService.title,
+      status: 'pending',
+      createdAt: serverTimestamp(),
+    };
+
+    addDoc(collection(db, 'orders'), orderData)
+      .then(() => {
+        toast({
+          title: "Demande envoyée !",
+          description: "Je vous recontacterai très rapidement pour discuter de votre projet.",
+        });
+        setSelectedService(null);
+        setOrderForm({ name: '', email: '', message: '', budget: '' });
+      })
+      .catch(async (err) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: 'orders',
+          operation: 'create',
+          requestResourceData: orderData,
+        }));
+      })
+      .finally(() => setIsSubmitting(false));
   };
 
   return (
@@ -171,6 +178,7 @@ export default function HomePage() {
               </CardFooter>
             </Card>
           ))}
+          {servicesLoading && <div className="col-span-full py-20 flex justify-center"><Loader2 className="animate-spin text-primary" /></div>}
         </div>
       </section>
 
@@ -305,7 +313,12 @@ export default function HomePage() {
             </div>
             <DialogFooter>
               <Button type="submit" className="w-full py-7 font-bold rounded-2xl" disabled={isSubmitting}>
-                {isSubmitting ? "Traitement..." : "Confirmer"}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Enregistrement...
+                  </>
+                ) : "Confirmer la commande"}
               </Button>
             </DialogFooter>
           </form>
